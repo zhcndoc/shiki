@@ -2,9 +2,9 @@
 
 所有内置语法与 [JavaScript RegExp 引擎](/guide/regex-engines#javascript-regexp-engine) 的兼容性参考。
 
-> 生成于 2026 年 7 月 31 日星期五
+> 生成于 2026 年 9 月 11 日星期五
 >
-> 版本 `4.3.1`
+> 版本 `4.4.3`
 >
 > 运行时：Node.js v24.16.0
 
@@ -239,7 +239,7 @@
 | twig               | ✅ OK           |              2445 |               - |      |
 | typescript         | ✅ OK           |               362 |               - |      |
 | typespec           | ✅ OK           |                73 |               - |      |
-| typst              | ✅ OK           |                78 |               - |      |
+| typst              | ✅ OK           |              5699 |               - |      |
 | v                  | ✅ OK           |                77 |               - |      |
 | vala               | ✅ OK           |                20 |               - |      |
 | vb                 | ✅ OK           |                34 |               - |      |

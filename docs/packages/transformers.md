@@ -409,6 +409,37 @@ pre.shiki .indent::before {
 
 ---
 
+### `transformerRenderLineNumber`
+
+将行号渲染为独立的 span，类名为 `line-number`。
+
+```ts
+import { transformerRenderLineNumber } from '@shikijs/transformers'
+
+const html = await codeToHtml(code, {
+  transformers: [
+    transformerRenderLineNumber(),
+  ],
+})
+```
+
+选项：
+
+- `start`：起始编号，默认为 `1`。
+- `classLineNumber`：行号的类名，默认为 `'line-number'`。
+
+添加以下 CSS 规则后，效果如下：
+
+```css
+pre.shiki .line-number {
+  user-select: none;
+  opacity: 0.5;
+  margin-right: 1em;
+}
+```
+
+---
+
 ### `transformerMetaHighlight`
 
 根据代码片段上提供的[元字符串](/guide/transformers#元)，高亮显示行。

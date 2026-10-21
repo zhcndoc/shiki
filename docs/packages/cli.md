@@ -123,3 +123,18 @@ console.log(highlighted)
 1. `code: string`
 2. `lang: BundledLanguage`
 3. `theme: BundledTheme`
+
+以及一个可选参数：
+
+4. `options?: CodeToANSIOptions`
+
+输出转义码的颜色级别由参数显式指定，不会根据环境推断，默认值为 `3`（真彩色）。使用 `options.colorLevel` 可指定其他级别：传入 `ansis` 报告的级别可跟随当前终端，传入 `0` 则输出纯文本：
+
+```ts
+import { codeToANSI } from '@shikijs/cli'
+import ansis from 'ansis'
+
+const highlighted = await codeToANSI(source, 'typescript', 'nord', {
+  colorLevel: ansis.level,
+})
+```
