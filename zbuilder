@@ -1,40 +1,17 @@
-FROM --platform=$BUILDPLATFORM node:24-bookworm AS build
+FROM --platform=$BUILDPLATFORM node:24-bookworm AS builder
 
 WORKDIR /app
 
-ENV NODE_OPTIONS=--max_old_space_size=8192
+RUN corepack enable pnpm
 
-RUN npm install --global pnpm@12.8.1
-
-COPY --exclude=.git \
-    --exclude=node_modules \
-    --exclude=**/node_modules \
-    --exclude=.turbo \
-    --exclude=**/dist \
-    --exclude=docs/.vitepress/cache \
-    --exclude=docs/.vitepress/.temp \
-    . .
+COPY . .
 
 RUN pnpm install --frozen-lockfile
+
 RUN pnpm run build && pnpm run docs:build
 
-FROM caddy:2-alpine
+FROM ikxin/caddy:latest
 
-COPY --from=build /app/docs/.vitepress/dist /srv
+COPY --from=builder /app/docs/.vitepress/dist /usr/share/caddy
 
-COPY <<'EOF' /etc/caddy/Caddyfile
-:80 {
-    root * /srv
-    encode zstd gzip
-
-    try_files {path} {path}.html {path}/index.html
-    file_server
-
-    handle_errors 404 {
-        rewrite * /404.html
-        file_server
-    }
-}
-EOF
-
-EXPOSE 80
+EXPOSE 8080
